@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h1>JavaScript Project</h1>
+<p><b>Se le agrega el boton de "Auto +" que funciona como temporizador y uno de "Stop" para parar el temporizador</b></p>
+<h2>Counter</h2>
+
+<nav>
+        <ul>
+            <li><a href="contador.html">Pag. 1</a></li>
+            <li><a href="segunda.html">Pag. 2</a></li>
+            <li><a href="tercera.html">Pag. 3</a></li>
+            <li><a href="cuarta.html">Pag. 4</a></li>
+            <li><a href="Quinta.html">Pag. 5</a></li>
+        </ul>
+    </nav>
+
+<p id="count" style="font-size:40px;">0</p>
+
+<button id="btnPlus">+</button>
+<button id="btnMinus">-</button>
+<button id="btnReset">Reset</button>
+<button id="btnSave">Save</button>
+<button id="btnLoad">Load</button>
+<button id="btnAuto">Auto +</button>
+<button id="btnStop">Stop</button>
+
+<script>
+
+// Add event listeners
+document.getElementById("btnPlus").addEventListener("click", increaseCount);
+document.getElementById("btnMinus").addEventListener("click", decreaseCount);
+document.getElementById("btnReset").addEventListener("click", resetCount);
+document.getElementById("btnSave").addEventListener("click", saveCount);
+document.getElementById("btnLoad").addEventListener("click", loadCount);
+
+// Declare the counter
+let count = 0;
+
+// Load counter when the page opens
+loadCount();
+
+// Function to display the counter
+function updateCount() {
+  document.getElementById("count").innerHTML = count;
+}
+
+// Function to increase the counter
+function increaseCount() {
+  count++;
+  updateCount();
+}
+
+// Function to decrease the counter
+function decreaseCount() {
+  if (count > 0) {
+  count--;
+    updateCount();
+  }
+}
+
+// Function to reset the counter
+function resetCount() {
+  count = 0;
+  updateCount();
+}
+
+// Function to save the counter
+function saveCount() {
+  localStorage.setItem("count", count);
+}
+
+// Function to load the counter
+function loadCount() {
+  let saved = localStorage.getItem("count");
+  if (saved !== null) {
+    count = Number(saved);
+  }
+  updateCount();
+}
+
+let interval;
+
+document.getElementById("btnAuto").addEventListener("click", function() {
+  interval = setInterval(() => {
+    count++;
+    updateCount();
+  }, 1000);
+});
+
+document.getElementById("btnStop").addEventListener("click", function() {
+  clearInterval(interval);
+});
+
+</script>
+
+</body>
+</html>

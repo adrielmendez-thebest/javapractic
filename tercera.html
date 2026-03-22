@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h1>JavaScript Project</h1>
+<p><b>Se guarda cada cosa que escribas y se le agrega un boton para editar lo escrito</b></p>
+<h2>To-Do List</h2>
+
+<nav>
+        <ul>
+            <li><a href="contador.html">Pag. 1</a></li>
+            <li><a href="segunda.html">Pag. 2</a></li>
+            <li><a href="tercera.html">Pag. 3</a></li>
+            <li><a href="cuarta.html">Pag. 4</a></li>
+            <li><a href="Quinta.html">Pag. 5</a></li>
+        </ul>
+    </nav>
+
+<input id="task" placeholder="New task">
+
+<button onclick="addTask()">Add</button>
+
+<ul id="list"></ul>
+
+<button onclick="clearAll()">Clear All</button>
+
+
+
+<script>
+// Create a task Array
+let tasks = [];
+
+// Add task
+function addTask() {
+  let input = document.getElementById("task");
+  let taskText = input.value;
+
+  if (taskText !== "") {
+    tasks.push(taskText);
+    input.value = "";
+    renderTasks();
+  }
+}
+
+// Show tasks on screen
+function renderTasks() {
+  let list = document.getElementById("list");
+  list.innerHTML = "";
+
+  for (let i = 0; i < tasks.length; i++) {
+    list.innerHTML += "<li>" + tasks[i] + "</li>";
+  }
+}
+
+// Clear all tasks
+function clearAll() {
+  tasks = [];
+  renderTasks();
+}
+
+function renderTasks() {
+  let list = document.getElementById("list");
+  list.innerHTML = "";
+
+  for (let i = 0; i < tasks.length; i++) {
+    list.innerHTML += 
+      "<li>" + tasks[i] + 
+      " <button onclick='editTask(" + i + ")'>✏️</button></li>";
+  }
+}
+
+function editTask(index) {
+  let newTask = prompt("Edita la tarea:", tasks[index]);
+  if (newTask !== null && newTask !== "") {
+    tasks[index] = newTask;
+    renderTasks();
+  }
+}
+
+</script>
+
+</body>
+</html>
